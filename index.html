@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#180d28">
+<title>ถึงลูกแก้ว ♡</title>
+<style>
+:root{--bg:#140d22;--pink:#ff82b8;--rose:#ffb5d0;--cream:#fff5f8;--muted:#cbb9cc;--card:#251832;--line:#56344f;--gold:#ffe1a6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 15% 10%,#4b214a 0,transparent 32%),radial-gradient(circle at 90% 55%,#34204d 0,transparent 30%),var(--bg);color:var(--cream);font-family:system-ui,-apple-system,"Noto Sans Thai",sans-serif;overflow-x:hidden}
+button,input,select{font:inherit}button{cursor:pointer}.screen{min-height:100svh;padding:34px 18px;display:flex;align-items:center;justify-content:center;position:relative}.wrap{width:min(720px,100%);margin:auto}.eyebrow{color:var(--rose);letter-spacing:.12em;font-size:.78rem;text-transform:uppercase}.hero{text-align:center}.hero h1{font-size:clamp(2.5rem,9vw,5rem);line-height:1.15;margin:12px 0;color:#fff;text-shadow:0 0 35px #ff82b877}.hero p{color:var(--muted);font-size:1.05rem}.heart{font-size:3.4rem;display:inline-block;animation:beat 1.3s infinite}@keyframes beat{50%{transform:scale(1.2)}}.btn{border:0;border-radius:999px;padding:13px 25px;font-weight:750;transition:.2s;box-shadow:0 8px 24px #0003}.primary{background:linear-gradient(135deg,#ff9bc4,#ff5d9c);color:#341326}.secondary{background:#ffffff12;color:#fff;border:1px solid #ffffff35}.btn:hover{transform:translateY(-2px)}.tiny{font-size:.85rem;color:var(--muted)}.panel{background:#251832eF;border:1px solid #ffffff1a;border-radius:26px;padding:clamp(20px,5vw,34px);box-shadow:0 20px 70px #0005;backdrop-filter:blur(12px)}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.progress{height:7px;background:#ffffff16;border-radius:9px;overflow:hidden;margin:16px 0 24px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#ff8fbd,#ffd0df);width:0;transition:.3s}.question{font-size:clamp(1.3rem,4vw,1.8rem);font-weight:750;margin:8px 0 20px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choice{min-height:90px;border:1px solid #ffffff26;background:#ffffff0a;color:#fff;border-radius:18px;padding:16px;font-size:1.08rem;transition:.2s}.choice:hover,.choice.selected{border-color:var(--pink);background:#ff82b822;transform:translateY(-2px)}.choice.selected:after{content:" ✓";color:var(--gold)}.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}.hidden{display:none!important}.score{font-size:4rem;font-weight:850;color:var(--gold);text-align:center}.resultline{text-align:center;color:var(--muted)}.answerlist{margin:22px 0;display:grid;gap:9px}.answerrow{display:flex;justify-content:space-between;gap:12px;padding:11px 13px;border-radius:12px;background:#ffffff09;font-size:.92rem}.ok{color:#9ef0c4}.no{color:#ff9eb4}.letter{white-space:pre-wrap;line-height:2;font-size:1rem;color:#fff0f5}.letter p{margin:0 0 18px}.invite{text-align:center}.invite h2{font-size:clamp(1.8rem,6vw,2.8rem);margin:10px 0}.buttonzone{height:100px;position:relative;display:flex;align-items:center;justify-content:center;gap:18px;margin:18px 0}.noBtn{position:relative}.formgrid{display:grid;gap:14px;margin-top:20px}.field label{display:block;color:var(--rose);font-size:.92rem;margin-bottom:7px}.field input,.field select{width:100%;padding:13px 14px;border-radius:13px;border:1px solid #ffffff30;background:#180f25;color:#fff;outline:none}.field input:focus,.field select:focus{border-color:var(--pink)}.field select option{background:#251832}.notice{color:var(--muted);font-size:.86rem;line-height:1.7}.footer{text-align:center;color:#aa91a9;font-size:.8rem;padding:28px 10px}.spark{position:fixed;pointer-events:none;z-index:0;opacity:.55;animation:float 8s ease-in-out infinite}.s1{top:12%;left:7%}.s2{top:70%;right:8%;animation-delay:2s}.s3{bottom:9%;left:18%;animation-delay:4s}@keyframes float{50%{transform:translateY(-22px) rotate(14deg)}}.content{position:relative;z-index:1}.toast{min-height:22px;color:var(--gold);font-size:.9rem;margin-top:12px}@media(max-width:480px){.choices{grid-template-columns:1fr}.choice{min-height:65px}.buttonzone{gap:10px}.btn{padding:12px 18px}}
+</style>
+</head>
+<body>
+<div class="spark s1">✦</div><div class="spark s2">♡</div><div class="spark s3">✧</div>
+<section class="screen" id="welcome"><div class="wrap hero content">
+<div class="heart">♡</div><div class="eyebrow">a little surprise for you</div>
+<h1>ลูกแก้ว</h1><p>มีอะไรอยากให้ลองเล่น<br>แล้วก็มีอะไรอยากบอกด้วยแหละ</p>
+<button class="btn primary" onclick="show('game')">เริ่มกันเลย ✨</button>
+<p class="tiny">ใช้เวลาไม่นานหรอก สัญญา :)</p>
+</div></section>
+<section class="screen hidden" id="game"><div class="wrap content panel">
+<div class="topline"><span class="eyebrow">how well do I know you?</span><b id="counter">1 / 10</b></div>
+<div class="progress"><span id="bar"></span></div>
+<div class="question" id="question"></div>
+<div class="choices" id="choices"></div>
+<div class="nav"><button class="btn secondary" id="back" onclick="move(-1)">ย้อนกลับ</button><button class="btn primary" id="next" onclick="move(1)">ข้อต่อไป →</button></div>
+<p class="tiny">เลือกคำตอบที่เป็นตัวลูกแก้วที่สุดนะ 💗</p>
+</div></section>
+<section class="screen hidden" id="result"><div class="wrap content panel">
+<div class="eyebrow" style="text-align:center">your result</div><div class="score" id="score">0/10</div><p class="resultline" id="resultCaption"></p>
+<div class="answerlist" id="answerlist"></div>
+<button class="btn primary" style="width:100%" onclick="show('invite')">ไปต่อกัน ♡</button>
+</div></section>
+<section class="screen hidden" id="invite"><div class="wrap content panel invite">
+<div class="heart">🍿</div><div class="eyebrow">one little question</div><h2>ปีใหม่นี้ไปดูหนังด้วยกันไหม?</h2><p style="color:var(--muted)">อยากมีวันดี ๆ กับลูกแก้วอีกวันหนึ่ง</p>
+<div class="buttonzone"><button class="btn primary" onclick="acceptInvite()">ไปสิ! 💗</button><button class="btn secondary noBtn" id="noBtn" onmouseenter="runAway()" ontouchstart="runAway()" onclick="runAway()">ไม่ไปอะ</button></div>
+<p class="tiny">ลองกดดูสิ... ปุ่มบางปุ่มอาจจะขี้อายหน่อย</p>
+</div></section>
+<section class="screen hidden" id="dateform"><div class="wrap content panel">
+<div class="eyebrow">it's a date!</div><h2 style="margin:8px 0">งั้นเราไปวันไหนดี ลูกแก้ว?</h2><p class="tiny">เลือกหนัง สถานที่ และวันที่สะดวกได้เลย</p>
+<form id="planForm" class="formgrid">
+<div class="field"><label for="movie">หนังที่อยากดู</label><input id="movie" required placeholder="ชื่อหนังที่อยากดู"></div>
+<div class="field"><label for="place">สถานที่ / โรงหนัง</label><input id="place" required placeholder="เช่น ชื่อห้างหรือโรงหนัง"></div>
+<div class="field"><label for="date">วันที่นัด</label><input id="date" type="date" required></div>
+<button class="btn primary" type="submit">ส่งคำตอบให้แชมป์ 💌</button>
+<div class="toast" id="formStatus"></div>
+<p class="notice">ถ้าส่งข้อมูลไม่สำเร็จ แสดงว่ายังไม่ได้ตั้งค่า Google Sheets ในไฟล์เว็บไซต์นะ</p>
+</form></div></section>
+<section class="screen hidden" id="letter"><div class="wrap content panel">
+<div class="eyebrow">a new year letter · 2027</div><h2 style="font-size:2rem;margin:8px 0 22px">ถึงลูกแก้ว ♡</h2>
+<div class="letter" id="letterText"></div>
+<div style="text-align:center;margin-top:26px"><span class="heart">💗</span><p style="color:var(--rose)">Happy New Year 2027</p></div>
+</div></section>
+<div class="footer">made with a little courage & a lot of affection ♡</div>
+<script>
+// แชมป์แก้คำตอบลับ 10 ข้อนี้ก่อนส่งเว็บให้ลูกแก้ว
+// ใส่ "ภูเขา" หรือ "ทะเล" ฯลฯ ให้ตรงกับคำตอบที่แชมป์เดาไว้
+const SECRET_ANSWERS = [
+  "ทะเล",       // 1 ภูเขา / ทะเล
+  "อยู่บ้าน",    // 2 อยู่บ้าน / ออกไปเที่ยว
+  "เดินเล่นตอนกลางคืน", // 3 คาเฟ่ / เดินเล่นตอนกลางคืน
+  "ของที่ตั้งใจทำให้", // 4 ของที่ตั้งใจทำให้ / ของที่อยากได้มานาน
+  "ชาบู",        // 5 หมูกระทะ / ชาบู
+  "ง้อทันที",    // 6 ง้อทันที / ให้เวลาสักพัก
+  "คร่อมเรา",    // 7 คร่อมเรา / เราคร่อม
+  "เชื่อฟัง",     // 8 คุมเกม / เชื่อฟัง
+  "นิ่มนวล",     // 9 รุนแรง / นิ่มนวล
+  "จุ๊บกันบ่อย ๆ" // 10 กอดกันนาน ๆ / จุ๊บกันบ่อย ๆ
+];
+// วาง URL ของ Google Apps Script Web App หลัง deploy ในบรรทัดนี้
+const GOOGLE_SHEETS_URL = "ใส่_URL_จาก_Google_Apps_Script_ตรงนี้";
+
+const QUESTIONS = [
+ ["ถ้าได้หยุดยาว ลูกแก้วอยากไปที่ไหนมากกว่า?",["ภูเขา","ทะเล"]],
+ ["วันว่าง ๆ ชอบแบบไหน?",["อยู่บ้าน","ออกไปเที่ยว"]],
+ ["เดตสบาย ๆ เลือกอะไร?",["คาเฟ่","เดินเล่นตอนกลางคืน"]],
+ ["ถ้ามีคนให้ของขวัญ ชอบแบบไหนมากกว่า?",["ของที่ตั้งใจทำให้","ของที่อยากได้มานาน"]],
+ ["มื้อโปรดเลือกทีมไหน?",["หมูกระทะ","ชาบู"]],
+ ["ถ้ามีเรื่องงอนกัน อยากให้อีกฝ่ายทำยังไง?",["ง้อทันที","ให้เวลาสักพัก"]],
+ ["เวลาอยู่ด้วยกัน ชอบเป็นฝ่ายไหนมากกว่า?",["คร่อมเรา","เราคร่อม"]],
+ ["ในโมเมนต์ใกล้ชิด ชอบแบบไหน?",["คุมเกม","เชื่อฟัง"]],
+ ["จังหวะความใกล้ชิด ชอบแบบไหน?",["รุนแรง","นิ่มนวล"]],
+ ["เลือกหนึ่งอย่างที่อยากได้บ่อย ๆ",["กอดกันนาน ๆ","จุ๊บกันบ่อย ๆ"]]
+];
+const WISH = {
+ full: "ฮิๆ ไม่รู้ว่าที่ลูกแก้วเลือก ตรงใจตัวลูกแก้วเองหรือตรงใจเรากันแน่นะ แต่เอาจริงๆแชมป์ไม่ได้รู้จักลูกแก้วเยอะหรอก ลึกๆแล้วผมก็ไม่รู้ว่าลูกแก้วคิดยังไงกับผม แต่ผมก็จะขออยู่กับลูกแก้วตรงนี้ไม่ไปไหนต่อไป จะทำทุกๆวันให้ดีที่สุด จะไม่เอาความสำคัญของเธอไว้ท้ายสุดของวัน จะรู้จักคุณให้มากยิ่งขึ้นไปอีก",
+ mid: "ถึงจะไม่ได้เต็ม แต่ผมก็ดีใจนะที่มีตอบถูกบ้าง\nลึกๆแล้วผมก็ไม่รู้ว่าลูกแก้วคิดยังไงกับผม แต่ผมก็จะขออยู่กับลูกแก้วตรงนี้ไม่ไปไหนต่อไป จะทำทุกๆวันให้ดีที่สุด จะไม่เอาความสำคัญของเธอไว้ท้ายสุดของวัน จะรู้จักคุณให้มากยิ่งขึ้นไปอีก",
+ low: "ทำไมเราใจไม่ตรงกันขนาดนี้้้ ไม่เป็นไร ดีใจที่เล่นนะ เอาจริงๆแชมป์ไม่ได้รู้จักลูกแก้วเยอะหรอก ลึกๆแล้วผมก็ไม่รู้ว่าลูกแก้วคิดยังไงกับผม แต่ผมก็จะขออยู่กับลูกแก้วตรงนี้ไม่ไปไหนต่อไป จะทำทุกๆวันให้ดีที่สุด จะไม่เอาความสำคัญของเธอไว้ท้ายสุดของวัน จะรู้จักคุณให้มากยิ่งขึ้นไปอีก"
+};
+const SECOND_PARAGRAPH = "เป็นไงบ้างลูกแก้ว ยินดีที่ได้รู้จักนะ ถึงเราจะรู้จักกันได้ไม่นาน แต่ก็รู้สึกว่าผมสนิทกับคุณมากๆ ผมอาจเป็นคนลามกไปบ้าง โรคจิตไปบ้างแต่ก็ดีใจที่คุณรับได้นะ ลูกแก้วอาจจะคิดว่าบางทีแชมป์พูดจาเวอร์ๆไป แต่แช่มดีใจกับลูกแก้วจริงๆนะในบางทีที่ชม อย่างตอนแข่งขาสชนะ ผมก็ดีใจไปกับคุณมากๆเลย ยิ่งตอนที่ตุณติดมหาลัยนะ ผมนี่กะดี้กะด้าเลยแหละ ปีใหม่นี้ขอให้เจอแต่ความสุขนะ ได้อะไรอย่างที่หวัง ไม่เจ็บไม่ป่วย ขอให้เข่าหายไวๆ กลับมาเล่นบาสได้เก่งๆ ผมอวยพรไม่เก่งหรอก แต่จะขออยู่ข้างๆคุณนานๆเลยนะ อย่าผลักไสเราเลย จะทำให้คุณมีความสุข Happy new year 🎊🎊";
+let answers=Array(10).fill(null), index=0, score=0;
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+function renderQuestion(){const q=QUESTIONS[index];document.getElementById('counter').textContent=`${index+1} / 10`;document.getElementById('bar').style.width=`${(index+1)*10}%`;document.getElementById('question').textContent=q[0];document.getElementById('choices').innerHTML='';q[1].forEach(option=>{let b=document.createElement('button');b.className='choice'+(answers[index]===option?' selected':'');b.textContent=option;b.onclick=()=>{answers[index]=option;renderQuestion();};document.getElementById('choices').appendChild(b);});document.getElementById('back').style.visibility=index===0?'hidden':'visible';document.getElementById('next').textContent=index===9?'ดูคะแนนของเรา ♡':'ข้อต่อไป →';}
+function move(d){if(d===1&&!answers[index]){alert('เลือกคำตอบก่อนน้า 💗');return;}if(d===1&&index===9){finishQuiz();return;}index=Math.max(0,Math.min(9,index+d));renderQuestion();}
+function finishQuiz(){score=answers.reduce((n,a,i)=>n+(a===SECRET_ANSWERS[i]?1:0),0);document.getElementById('score').textContent=`${score}/10`;document.getElementById('resultCaption').textContent=score===10?'ใจตรงกันแบบเต็มสิบเลยเหรอเนี่ย!':score>=6?'มีหลายข้อที่แชมป์พอเดาถูกอยู่นะ':'ยังมีอะไรให้เรียนรู้อีกเยอะเลยแฮะ';document.getElementById('answerlist').innerHTML='';QUESTIONS.forEach((q,i)=>{let row=document.createElement('div');row.className='answerrow';let right=answers[i]===SECRET_ANSWERS[i];row.innerHTML=`<span>${i+1}. ${q[0]}</span><b class="${right?'ok':'no'}">${right?'ตรงกัน ✓':'ไม่ตรงกัน'}</b>`;document.getElementById('answerlist').appendChild(row);});show('result');}
+function runAway(){const b=document.getElementById('noBtn');const zone=b.parentElement;const maxX=Math.max(0,zone.clientWidth-b.offsetWidth-12);b.style.position='absolute';b.style.left=(Math.random()*maxX)+'px';b.style.top=(Math.random()*45)+'px';}
+function acceptInvite(){show('dateform');}
+async function sendToSheet(data){if(!GOOGLE_SHEETS_URL.startsWith('https://'))return {ok:false,reason:'ยังไม่ได้ตั้งค่า Google Sheets URL'};try{await fetch(GOOGLE_SHEETS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});return {ok:true};}catch(e){return {ok:false,reason:'เชื่อมต่อไม่สำเร็จ กรุณาลองใหม่'};}}
+document.getElementById('planForm').addEventListener('submit',async e=>{e.preventDefault();const data={timestamp:new Date().toISOString(),name:'ลูกแก้ว',score,answers:answers.map((a,i)=>({question:QUESTIONS[i][0],answer:a,match:a===SECRET_ANSWERS[i]})),accepted:true,movie:document.getElementById('movie').value.trim(),place:document.getElementById('place').value.trim(),date:document.getElementById('date').value};const status=document.getElementById('formStatus');status.textContent='กำลังส่งคำตอบ...';const res=await sendToSheet(data);status.textContent=res.ok?'ส่งคำตอบแล้ว! ขอบคุณนะลูกแก้ว 💗':'บันทึกคำตอบไว้บนหน้านี้แล้ว แต่ '+res.reason+' — แชมป์ต้องตั้งค่า URL ก่อน';localStorage.setItem('loveDatePlan',JSON.stringify(data));setTimeout(()=>{buildLetter();show('letter');},1200);});
+function buildLetter(){const first=score===10?WISH.full:score>=6?WISH.mid:WISH.low;document.getElementById('letterText').innerHTML='';[first,SECOND_PARAGRAPH].forEach(t=>{const p=document.createElement('p');p.textContent=t;document.getElementById('letterText').appendChild(p);});}
+renderQuestion();
+</script>
+</body></html>
